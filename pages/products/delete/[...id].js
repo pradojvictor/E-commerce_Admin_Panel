@@ -27,10 +27,10 @@ export default function DeleteProductPage() {
 
     return (
         <Layout>
-            <h1 className="text-center"> Do you really want to delete <b>{productInfo?.title}</b>?</h1>
+            <h1 className="text-center">Deseja realmente excluir <b>{productInfo?.title}</b>?</h1>
             <div className="flex gap-2 justify-center">
-                <button className="btn-red" onClick={deleteProduct}>YES</button>
-                <button className="btn-default" onClick={goBack}>NO</button>
+                <button className="btn-red" onClick={deleteProduct}>Sim, excluir</button>
+                <button className="btn-default" onClick={goBack}>Cancelar</button>
             </div>
         </Layout>
     )

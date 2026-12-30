@@ -54,11 +54,11 @@ function Categories({ swal }) {
     }
     function deleteCategory(category) {
         swal.fire({
-            title: 'Are you sure',
-            text: `Do you want to delete ${category.name}?`,
+            title: 'Tem certeza?',
+            text: `Deseja excluir ${category.name}?`,
             showCancelButton: true,
-            cancelButtonText: 'Cancel',
-            confirmButtonText: 'Yes, Delete!',
+            cancelButtonText: 'Cancelar',
+            confirmButtonText: 'Sim, excluir!',
             confirmButtonColor: '#ee7958',
             reverseButtons: true,
         }).then(async result => {
@@ -97,13 +97,13 @@ function Categories({ swal }) {
     }
     return (
         <Layout>
-            <h1>Categories</h1>
-            <label>{editedCategory ? `Edit category ${editedCategory.name}` : 'Create new Category'}</label>
+            <h1>Categorias</h1>
+            <label>{editedCategory ? `Editar categoria ${editedCategory.name}` : 'Criar nova categoria'}</label>
             <form onSubmit={saveCategory}>
                 <div className="flex gap-1">
                     <input
                         type="text"
-                        placeholder={'Category name'}
+                        placeholder={'Nome da categoria'}
                         onChange={ev => setName(ev.target.value)}
                         value={name}
                     />
@@ -111,19 +111,19 @@ function Categories({ swal }) {
                         onChange={ev => setParentCategory(ev.target.value)}
                         value={parentCategory}
                     >
-                        <option value="">No parent category</option>
+                        <option value="">Sem categoria pai</option>
                         {categories.length > 0 && categories.map(category => (
                             <option value={category._id}>{category.name}</option>
                         ))}
                     </select>
                 </div>
                 <div className="mb-2">
-                    <label className="block">Properties</label>
+                    <label className="block">Propriedades</label>
                     <button
                         type="button"
                         onClick={addProperty}
                         className="btn-default text-sm mb-2">
-                        Add new property
+                        Nova propriedade
                     </button>
                     {properties.length > 0 && properties.map((property, index) => (
                         <div className="flex gap-1 mb-2">
@@ -132,20 +132,20 @@ function Categories({ swal }) {
                                 className="mb-0"
                                 value={property.name}
                                 onChange={ev => handlePropertyNameChange(index, property, ev.target.value)}
-                                placeholder="property name(example: color)"
+                                placeholder="nome (ex: cor)"
                             />
                             <input
                                 type="text"
                                 className="mb-0"
                                 value={property.values}
                                 onChange={ev => handlePropertyValuesChange(index, property, ev.target.value)}
-                                placeholder="values, comma separated"
+                                placeholder="valores separados por vírgula"
                             />
                             <button
                                 type="button"
                                 className="btn-red"
                                 onClick={() => removeProperty(index)}>
-                                Remove
+                                Remover
                             </button>
                         </div>
                     ))}
@@ -160,17 +160,17 @@ function Categories({ swal }) {
                                 setParentCategory('');
                                 setProperties([]);
                             }}
-                            className="btn-default">Cancel</button>
+                            className="btn-default">Cancelar</button>
                     )}
-                    <button type="submit" className="btn-primary">Save</button>
+                    <button type="submit" className="btn-primary">Salvar</button>
                 </div>
             </form>
             {!editedCategory && (
                 <table className="basic mt-4">
                     <thead>
                         <tr>
-                            <td>Category name</td>
-                            <td>Parent category</td>
+                            <td>Nome da categoria</td>
+                            <td>Categoria pai</td>
                             <td></td>
                         </tr>
                     </thead>
@@ -182,10 +182,10 @@ function Categories({ swal }) {
                                 <td>
                                     <button
                                         onClick={() => editCategory(category)}
-                                        className="btn-secondary mr-1">Edit</button>
+                                        className="btn-secondary mr-1">Editar</button>
                                     <button
                                         onClick={() => deleteCategory(category)}
-                                        className="btn-red">Delete</button>
+                                        className="btn-red">Excluir</button>
                                 </td>
                             </tr>
                         ))}

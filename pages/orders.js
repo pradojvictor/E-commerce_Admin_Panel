@@ -12,13 +12,13 @@ export default function OrdersPages() {
     }, []);
     return (
         <Layout>
-            <h1>Orders</h1>
+            <h1>Pedidos</h1>
             <table className="basic" >
                 <thead>
                     <tr>
-                        <th>Date</th>
-                        <th>Recipient</th>
-                        <th>Products</th>
+                        <th>Data</th>
+                        <th>Destinatário</th>
+                        <th>Produtos</th>
                     </tr>
                 </thead>
                 <tbody>

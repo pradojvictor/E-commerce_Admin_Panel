@@ -89,16 +89,16 @@ export default function ProductForm({
 
     return (
         <form onSubmit={saveProduct}>
-            <label>Product name</label>
+            <label>Nome do produto</label>
             <input
                 type="text"
-                placeholder="product name"
+                placeholder="nome do produto"
                 value={title}
                 onChange={ev => setTitle(ev.target.value)}
             />
-            <label>Category</label>
+            <label>Categoria</label>
             <select value={category} onChange={ev => setCategory(ev.target.value)}>
-                <option value="">Uncategorized</option>
+                <option value="">Sem categoria</option>
                 {categories.length > 0 && categories.map(c => (
                     <option value={c._id}>{c.name}</option>
                 ))}
@@ -119,7 +119,7 @@ export default function ProductForm({
 
                 </div>
             ))}
-            <label>Photos</label>
+            <label>Fotos</label>
             <div className="mb-2 flex flex-wrap gap-2">
                 <ReactSortable
                     list={images}
@@ -150,20 +150,20 @@ export default function ProductForm({
                     <div>No photos in this product</div>
                 )} */}
             </div>
-            <label>Description</label>
+            <label>Descrição</label>
             <textarea
-                placeholder="description"
+                placeholder="descrição"
                 value={description}
                 onChange={ev => setDescription(ev.target.value)}
             />
-            <label>Price</label>
+            <label>Preço (R$)</label>
             <input
                 type="number"
-                placeholder="price"
+                placeholder="preço"
                 value={price}
                 onChange={ev => setPrice(ev.target.value)}
             />
-            <button type="submit" className="btn-primary">Save</button>
+            <button type="submit" className="btn-primary">Salvar</button>
         </form>
     );
 }
