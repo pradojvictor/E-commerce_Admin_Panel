@@ -6,11 +6,11 @@ export default function Home() {
   const { data: session } = useSession();
 
   return <Layout>
-    <div className="text-colorFour flex justify-between">
-      <h2>hello, <b>{session?.user?.name}</b></h2>
-      <div className="flex bg-gray-300 gap-1 text-black rounded-lg overflow-hidden">
-        <img src={session?.user?.image} alt="" className="w-7 h-7" />
-        <span className="px-2">
+    <div className="text-charcoal flex justify-between items-center">
+      <h2 className="text-lg">Bem-vindo, <b>{session?.user?.name}</b></h2>
+      <div className="flex bg-sand gap-2 items-center text-charcoal rounded-lg overflow-hidden px-2">
+        <img src={session?.user?.image} alt="" className="w-7 h-7 rounded-full" />
+        <span className="text-sm font-medium">
           {session?.user?.name}
         </span>
       </div>

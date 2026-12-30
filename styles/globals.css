@@ -2,57 +2,65 @@
 @tailwind components;
 @tailwind utilities;
 
+body {
+    font-family: 'Roboto', sans-serif;
+}
+
 img{
     max-height: 100%;
 }
 input, textarea, select{
-    @apply rounded-md px-1 w-full text-colorThree;
-    @apply mb-2 p-1;
-    @apply bg-gray-100;
+    @apply rounded-lg px-3 w-full text-charcoal border border-sand;
+    @apply mb-2 p-2;
+    @apply bg-white;
+    transition: border-color 0.2s;
 }
 input:focus, textarea:focus, select:focus {
-    @apply border;
+    @apply border-gold outline-none ring-1 ring-gold/30;
 }
 h1{
-    @apply text-colorFour mb-2 text-xl font-semibold;
+    @apply text-charcoal mb-2 text-xl font-semibold;
 }
 label{
-    @apply text-colorFour font-semibold;
+    @apply text-charcoal font-medium text-sm;
 }
 
 table.basic{
-    @apply w-full rounded-sm shadow-md;
+    @apply w-full rounded-lg overflow-hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
 }
 table.basic thead tr td,
 table.basic thead tr th{
-    @apply bg-gray-400 uppercase border-b-4 border-gray-200 px-4 py-2;
+    @apply bg-onyx text-ivory uppercase text-xs font-semibold tracking-wider border-b border-gold/20 px-4 py-3;
 }
 table.basic tr td{
-    @apply bg-gray-300 px-4 py-1;
+    @apply bg-white px-4 py-3 text-charcoal border-b border-sand;
+}
+table.basic tbody tr:hover td{
+    @apply bg-ivory;
 }
 table.basic a.edit{
-    @apply bg-colorFour text-white text-sm py-1 px-3 rounded-md inline-flex gap-1 mr-1;
+    @apply bg-gold text-white text-sm py-1.5 px-3 rounded-lg inline-flex gap-1 mr-1 hover:bg-goldDark transition-colors;
     @apply max-sm:px-4 max-sm:mb-2;
 }
 table.basic a.red{
-    @apply bg-redOne text-white text-sm py-1 px-2 rounded-md inline-flex gap-1 mr-1;
+    @apply bg-redOne text-white text-sm py-1.5 px-3 rounded-lg inline-flex gap-1 mr-1 hover:opacity-90 transition-colors;
 }
 .btn-primary{
-    @apply bg-colorFive text-white px-4 py-1 rounded-md;
+    @apply bg-onyx text-ivory px-5 py-2 rounded-lg font-medium hover:bg-goldDark transition-colors;
 }
 .btn-secondary{
-    @apply bg-colorFour text-white px-4 py-1 rounded-md max-sm:px-6 max-sm:mb-2;
+    @apply bg-gold text-white px-5 py-2 rounded-lg font-medium hover:bg-goldDark transition-colors max-sm:px-6 max-sm:mb-2;
 }
 .btn-delete{
-    @apply bg-redOne text-white px-4 py-1 rounded-md;
+    @apply bg-redOne text-white px-5 py-2 rounded-lg font-medium hover:opacity-90 transition-colors;
 }
 .btn-default, .btn-red{
-    @apply px-4 py-1 rounded-md;
+    @apply px-4 py-1.5 rounded-lg font-medium transition-colors;
 }
 .btn-red{
-    @apply bg-redOne text-white;
+    @apply bg-redOne text-white hover:opacity-90;
 }
 .btn-default{
-    @apply bg-gray-500 text-white;
+    @apply bg-warmGray text-white hover:opacity-90;
 }
-/* 6:09:00 */
