@@ -111,7 +111,7 @@ export default function ProductForm({
                             value={productProperties[p.name]}
                             onChange={ev => setProductProp(p.name, ev.target.value)}
                         >
-                            {p.values.map(v => (
+                            {(Array.isArray(p.values) ? p.values : []).map(v => (
                                 <option value={v}>{v}</option>
                             ))}
                         </select>
